@@ -1,0 +1,11 @@
+{
+  "name": "process-monitor",
+  "version": "1.0.0",
+  "description": "Industrial Process Monitor для openHAB: симуляція лінії, SPC, вузьке місце, OEE",
+  "scripts": {
+    "test": "node test/test.js",
+    "offline": "node scripts/run-offline.js && python3 scripts/plot.py",
+    "generate": "node scripts/generate.js"
+  },
+  "license": "MIT"
+}

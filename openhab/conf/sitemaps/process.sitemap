@@ -1,0 +1,185 @@
+sitemap process label="Industrial Process Monitor" {
+    Frame label="Керування і сценарії" {
+        Text item=Line_Time
+        Switch item=Demo_ToolDrift mappings=[ON="Запустити дрейф"]
+        Switch item=Demo_Breakdown mappings=[ON="Аварія Machining"]
+        Switch item=Demo_SlowAssembly
+        Switch item=Auto_Maintenance
+        Switch item=Shift_Reset mappings=[ON="Нова зміна"]
+    }
+    Frame label="Тривоги" {
+        Text item=Line_Alert icon="alarm"
+        Text item=Line_AlertCount
+    }
+    Frame label="Лінія: ключові показники" {
+        Text item=Line_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+        Text item=Line_OEERating
+        Text item=Line_Throughput
+        Text item=Line_WIP
+        Text item=Line_Bottleneck icon="flow"
+        Text item=SPC_Status valuecolor=[SPC_Status=="IN_CONTROL"="green",SPC_Status=="STARVED"="gray",SPC_Status=="BLOCKED"="orange",SPC_Status=="OUT_OF_CONTROL"="red",SPC_Status=="MAINT"="blue"]
+    }
+    Frame label="Станції лінії (натисніть для деталей)" {
+        Text item=St_Cutting_Status valuecolor=[St_Cutting_Status=="RUN"="green",St_Cutting_Status=="STARVED"="gray",St_Cutting_Status=="BLOCKED"="orange",St_Cutting_Status=="DOWN"="red",St_Cutting_Status=="MAINT"="blue"] {
+            Frame label="Потік і цикл" {
+                Text item=St_Cutting_CycleTime
+                Text item=St_Cutting_Queue
+                Text item=St_Cutting_Throughput
+                Text item=St_Cutting_Utilization
+            }
+            Frame label="Простої" {
+                Text item=St_Cutting_Starved
+                Text item=St_Cutting_Blocked
+                Text item=St_Cutting_Score
+            }
+            Frame label="OEE станції" {
+                Text item=St_Cutting_A
+                Text item=St_Cutting_P
+                Text item=St_Cutting_Q
+                Text item=St_Cutting_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+            }
+        }
+        Text item=St_Machining_Status valuecolor=[St_Machining_Status=="RUN"="green",St_Machining_Status=="STARVED"="gray",St_Machining_Status=="BLOCKED"="orange",St_Machining_Status=="DOWN"="red",St_Machining_Status=="MAINT"="blue"] {
+            Frame label="Потік і цикл" {
+                Text item=St_Machining_CycleTime
+                Text item=St_Machining_Queue
+                Text item=St_Machining_Throughput
+                Text item=St_Machining_Utilization
+            }
+            Frame label="Простої" {
+                Text item=St_Machining_Starved
+                Text item=St_Machining_Blocked
+                Text item=St_Machining_Score
+            }
+            Frame label="OEE станції" {
+                Text item=St_Machining_A
+                Text item=St_Machining_P
+                Text item=St_Machining_Q
+                Text item=St_Machining_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+            }
+        }
+        Text item=St_Assembly_Status valuecolor=[St_Assembly_Status=="RUN"="green",St_Assembly_Status=="STARVED"="gray",St_Assembly_Status=="BLOCKED"="orange",St_Assembly_Status=="DOWN"="red",St_Assembly_Status=="MAINT"="blue"] {
+            Frame label="Потік і цикл" {
+                Text item=St_Assembly_CycleTime
+                Text item=St_Assembly_Queue
+                Text item=St_Assembly_Throughput
+                Text item=St_Assembly_Utilization
+            }
+            Frame label="Простої" {
+                Text item=St_Assembly_Starved
+                Text item=St_Assembly_Blocked
+                Text item=St_Assembly_Score
+            }
+            Frame label="OEE станції" {
+                Text item=St_Assembly_A
+                Text item=St_Assembly_P
+                Text item=St_Assembly_Q
+                Text item=St_Assembly_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+            }
+        }
+        Text item=St_Inspection_Status valuecolor=[St_Inspection_Status=="RUN"="green",St_Inspection_Status=="STARVED"="gray",St_Inspection_Status=="BLOCKED"="orange",St_Inspection_Status=="DOWN"="red",St_Inspection_Status=="MAINT"="blue"] {
+            Frame label="Потік і цикл" {
+                Text item=St_Inspection_CycleTime
+                Text item=St_Inspection_Queue
+                Text item=St_Inspection_Throughput
+                Text item=St_Inspection_Utilization
+            }
+            Frame label="Простої" {
+                Text item=St_Inspection_Starved
+                Text item=St_Inspection_Blocked
+                Text item=St_Inspection_Score
+            }
+            Frame label="OEE станції" {
+                Text item=St_Inspection_A
+                Text item=St_Inspection_P
+                Text item=St_Inspection_Q
+                Text item=St_Inspection_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+            }
+        }
+        Text item=St_Packaging_Status valuecolor=[St_Packaging_Status=="RUN"="green",St_Packaging_Status=="STARVED"="gray",St_Packaging_Status=="BLOCKED"="orange",St_Packaging_Status=="DOWN"="red",St_Packaging_Status=="MAINT"="blue"] {
+            Frame label="Потік і цикл" {
+                Text item=St_Packaging_CycleTime
+                Text item=St_Packaging_Queue
+                Text item=St_Packaging_Throughput
+                Text item=St_Packaging_Utilization
+            }
+            Frame label="Простої" {
+                Text item=St_Packaging_Starved
+                Text item=St_Packaging_Blocked
+                Text item=St_Packaging_Score
+            }
+            Frame label="OEE станції" {
+                Text item=St_Packaging_A
+                Text item=St_Packaging_P
+                Text item=St_Packaging_Q
+                Text item=St_Packaging_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+            }
+        }
+    }
+    Frame label="Дашборди" {
+        Text label="OEE" icon="chart" {
+            Frame label="Складові OEE лінії" {
+                Text item=Line_A
+                Text item=Line_P
+                Text item=Line_Q
+                Text item=Line_OEE valuecolor=[>=85="green",>=65="orange",<65="red"]
+                Text item=Line_OEEShift
+                Text item=Line_OEERating
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_OEE_Line period=h refresh=30000 legend=true
+                Chart item=gChart_OEE_Line period=4h refresh=30000 legend=true
+                Chart item=gChart_OEE_Stations period=h refresh=30000 legend=true
+            }
+        }
+        Text label="Вузьке місце і пропускна здатність" icon="flow" {
+            Frame label="Визначення" {
+                Text item=Line_Bottleneck
+                Text item=Line_BottleneckTheory
+                Text item=Line_Confidence
+                Text item=Line_Throughput
+                Text item=Line_Capacity
+                Text item=Line_WIP
+                Text item=Line_LeadTime
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_Queue period=h refresh=30000 legend=true
+                Chart item=gChart_Util period=h refresh=30000 legend=true
+                Chart item=gChart_Score period=h refresh=30000 legend=true
+                Chart item=gChart_Throughput period=h refresh=30000 legend=true
+                Chart item=gChart_WIP period=h refresh=30000 legend=true
+            }
+        }
+        Text label="Якість і SPC" icon="line" {
+            Frame label="Machining: X̄–R карта" {
+                Text item=SPC_Status valuecolor=[SPC_Status=="IN_CONTROL"="green",SPC_Status=="STARVED"="gray",SPC_Status=="BLOCKED"="orange",SPC_Status=="OUT_OF_CONTROL"="red",SPC_Status=="MAINT"="blue"]
+                Text item=SPC_Rule
+                Text item=SPC_Violations
+                Text item=SPC_Value
+                Text item=SPC_Xbar
+                Text item=SPC_Range
+                Text item=SPC_CL
+                Text item=SPC_UCL
+                Text item=SPC_LCL
+            }
+            Frame label="Придатність процесу" {
+                Text item=SPC_Sigma
+                Text item=SPC_Cp
+                Text item=SPC_Cpk valuecolor=[>=1.33="green",>=1.0="orange",<1.0="red"]
+            }
+            Frame label="Брак" {
+                Text item=Line_DefectRate
+                Text item=Line_DefectLimit
+                Text item=SPC_Rejected
+                Text item=Line_Scrap
+                Text item=Line_Escapes
+            }
+            Frame label="Графіки" {
+                Chart item=gChart_SPC period=h refresh=30000 legend=true
+                Chart item=gChart_SPC_R period=h refresh=30000 legend=true
+                Chart item=gChart_Defects period=h refresh=30000 legend=true
+                Chart item=gChart_Cpk period=h refresh=30000 legend=true
+            }
+        }
+    }
+}

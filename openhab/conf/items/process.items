@@ -1,0 +1,131 @@
+// Згенеровано scripts/generate.js. Не редагуйте вручну.
+Group gPersist "Items для rrd4j"
+Group gChart_OEE_Line "OEE лінії: A, P, Q, OEE"
+Group gChart_OEE_Stations "OEE станцій"
+Group gChart_Queue "Черги перед станціями"
+Group gChart_Util "Використання потужності станцій"
+Group gChart_Score "Оцінка вузького місця"
+Group gChart_Throughput "Випуск і пропускна здатність"
+Group gChart_WIP "Незавершене виробництво (WIP)"
+Group gChart_SPC "X̄-карта (Machining)"
+Group gChart_SPC_R "R-карта (Machining)"
+Group gChart_Defects "Рівень браку і межа p-карти"
+Group gChart_Cpk "Cpk процесу Machining"
+
+// ---- Керування демонстрацією
+Switch Demo_ToolDrift     "Демо: дрейф інструмента Machining"  <switch>
+Switch Demo_Breakdown     "Демо: аварія Machining"             <switch>
+Switch Demo_SlowAssembly  "Демо: сповільнити Assembly"         <switch>
+Switch Auto_Maintenance   "Автозаміна інструмента при SPC-сигналі" <switch> (gPersist)
+Switch Shift_Reset        "Нова зміна (скинути лічильники)"    <switch>
+
+// ---- Лінія в цілому
+String Line_Time          "Симульований час [%s]"              <time>
+Number Line_WIP           "WIP, деталей у лінії [%d]"          <flow> (gPersist, gChart_WIP)
+Number Line_Throughput    "Випуск придатних [%.1f шт/год]"     <line> (gPersist, gChart_Throughput)
+Number Line_Capacity      "Пропускна здатність лінії [%.1f шт/год]" <line> (gPersist, gChart_Throughput)
+Number Line_LeadTime      "Час проходження деталі [%.1f хв]"   <time> (gPersist)
+Number Line_Good          "Придатних за зміну [%d]"            <line> (gPersist)
+Number Line_Scrap         "Брак за зміну [%d]"                 <line> (gPersist)
+Number Line_Escapes       "Пропущений контролем брак, симулятор [%d]" <line> (gPersist)
+Number Line_DefectRate    "Рівень браку, остання 100 [%.1f %%]" <line> (gPersist, gChart_Defects)
+Number Line_DefectLimit   "Верхня межа p-карти [%.1f %%]"      <line> (gPersist, gChart_Defects)
+Number Line_A             "Availability лінії [%.1f %%]"       <chart> (gPersist, gChart_OEE_Line)
+Number Line_P             "Performance лінії [%.1f %%]"        <chart> (gPersist, gChart_OEE_Line)
+Number Line_Q             "Quality лінії (RTY) [%.1f %%]"      <chart> (gPersist, gChart_OEE_Line)
+Number Line_OEE           "OEE лінії, вікно 60 хв [%.1f %%]"   <chart> (gPersist, gChart_OEE_Line)
+Number Line_OEEShift      "OEE лінії за зміну [%.1f %%]"       <chart> (gPersist)
+String Line_OEERating     "Оцінка OEE [JS(rating_label.js):%s]" <chart>
+String Line_Bottleneck    "Вузьке місце (динамічне) [%s]"      <flow>
+String Line_BottleneckTheory "Вузьке місце (за потужністю) [%s]" <flow>
+Number Line_Confidence    "Впевненість визначення [%d %%]"     <flow> (gPersist)
+String Line_Alert         "Остання тривога [%s]"               <alarm>
+Number Line_AlertCount    "Тривог за сесію [%d]"               <alarm> (gPersist)
+
+// ---- SPC (Machining, критичний розмір, мм)
+Number SPC_Value      "Останній вимір [%.3f мм]"        <line> (gPersist)
+Number SPC_Xbar       "X̄ підгрупи (n=5) [%.3f мм]"      <line> (gPersist, gChart_SPC)
+Number SPC_CL         "Центральна лінія CL [%.3f мм]"   <line> (gPersist, gChart_SPC)
+Number SPC_UCL        "UCL [%.3f мм]"                   <line> (gPersist, gChart_SPC)
+Number SPC_LCL        "LCL [%.3f мм]"                   <line> (gPersist, gChart_SPC)
+Number SPC_Range      "Розмах R підгрупи [%.3f мм]"     <line> (gPersist, gChart_SPC_R)
+Number SPC_RCL        "R̄ [%.3f мм]"                     <line> (gPersist, gChart_SPC_R)
+Number SPC_RUCL       "UCL розмаху [%.3f мм]"           <line> (gPersist, gChart_SPC_R)
+Number SPC_Sigma      "σ процесу (R̄/d2) [%.4f мм]"      <line> (gPersist)
+Number SPC_Cp         "Cp [%.2f]"                       <chart> (gPersist)
+Number SPC_Cpk        "Cpk [%.2f]"                      <chart> (gPersist, gChart_Cpk)
+String SPC_Status     "Стан процесу [JS(status_label.js):%s]" <alarm>
+String SPC_Rule       "Порушене правило [%s]"           <alarm>
+Number SPC_Violations "Виходів з-під контролю [%d]"     <alarm> (gPersist)
+Number SPC_Rejected   "Автовідбраковано калібром за зміну [%d]" <line> (gPersist)
+
+// ---- Станція: Розкрій (паспортний цикл 1 хв)
+String St_Cutting_Status "Розкрій: Статус [JS(status_label.js):%s]" <switch> 
+Number St_Cutting_CycleTime "Розкрій: Час циклу, середній [%.2f хв]" <time> (gPersist)
+Number St_Cutting_Queue "Розкрій: Черга перед станцією [%d]" <flow> (gPersist, gChart_Queue)
+Number St_Cutting_Throughput "Розкрій: Виготовлено [%.1f шт/год]" <line> (gPersist)
+Number St_Cutting_Utilization "Розкрій: Використання потужності [%.1f %%]" <chart> (gPersist, gChart_Util)
+Number St_Cutting_Starved "Розкрій: Очікує деталі (starved) [%.1f %%]" <chart> (gPersist)
+Number St_Cutting_Blocked "Розкрій: Заблокована (blocked) [%.1f %%]" <chart> (gPersist)
+Number St_Cutting_Score "Розкрій: Оцінка вузького місця [%.2f]" <flow> (gPersist, gChart_Score)
+Number St_Cutting_A "Розкрій: Availability [%.1f %%]" <chart> (gPersist)
+Number St_Cutting_P "Розкрій: Performance [%.1f %%]" <chart> (gPersist)
+Number St_Cutting_Q "Розкрій: Quality [%.1f %%]" <chart> (gPersist)
+Number St_Cutting_OEE "Розкрій: OEE станції [%.1f %%]" <chart> (gPersist, gChart_OEE_Stations)
+
+// ---- Станція: Механообробка (паспортний цикл 1.6 хв)
+String St_Machining_Status "Механообробка: Статус [JS(status_label.js):%s]" <switch> 
+Number St_Machining_CycleTime "Механообробка: Час циклу, середній [%.2f хв]" <time> (gPersist)
+Number St_Machining_Queue "Механообробка: Черга перед станцією [%d]" <flow> (gPersist, gChart_Queue)
+Number St_Machining_Throughput "Механообробка: Виготовлено [%.1f шт/год]" <line> (gPersist)
+Number St_Machining_Utilization "Механообробка: Використання потужності [%.1f %%]" <chart> (gPersist, gChart_Util)
+Number St_Machining_Starved "Механообробка: Очікує деталі (starved) [%.1f %%]" <chart> (gPersist)
+Number St_Machining_Blocked "Механообробка: Заблокована (blocked) [%.1f %%]" <chart> (gPersist)
+Number St_Machining_Score "Механообробка: Оцінка вузького місця [%.2f]" <flow> (gPersist, gChart_Score)
+Number St_Machining_A "Механообробка: Availability [%.1f %%]" <chart> (gPersist)
+Number St_Machining_P "Механообробка: Performance [%.1f %%]" <chart> (gPersist)
+Number St_Machining_Q "Механообробка: Quality [%.1f %%]" <chart> (gPersist)
+Number St_Machining_OEE "Механообробка: OEE станції [%.1f %%]" <chart> (gPersist, gChart_OEE_Stations)
+
+// ---- Станція: Складання (паспортний цикл 1.3 хв)
+String St_Assembly_Status "Складання: Статус [JS(status_label.js):%s]" <switch> 
+Number St_Assembly_CycleTime "Складання: Час циклу, середній [%.2f хв]" <time> (gPersist)
+Number St_Assembly_Queue "Складання: Черга перед станцією [%d]" <flow> (gPersist, gChart_Queue)
+Number St_Assembly_Throughput "Складання: Виготовлено [%.1f шт/год]" <line> (gPersist)
+Number St_Assembly_Utilization "Складання: Використання потужності [%.1f %%]" <chart> (gPersist, gChart_Util)
+Number St_Assembly_Starved "Складання: Очікує деталі (starved) [%.1f %%]" <chart> (gPersist)
+Number St_Assembly_Blocked "Складання: Заблокована (blocked) [%.1f %%]" <chart> (gPersist)
+Number St_Assembly_Score "Складання: Оцінка вузького місця [%.2f]" <flow> (gPersist, gChart_Score)
+Number St_Assembly_A "Складання: Availability [%.1f %%]" <chart> (gPersist)
+Number St_Assembly_P "Складання: Performance [%.1f %%]" <chart> (gPersist)
+Number St_Assembly_Q "Складання: Quality [%.1f %%]" <chart> (gPersist)
+Number St_Assembly_OEE "Складання: OEE станції [%.1f %%]" <chart> (gPersist, gChart_OEE_Stations)
+
+// ---- Станція: Контроль якості (паспортний цикл 1.1 хв)
+String St_Inspection_Status "Контроль якості: Статус [JS(status_label.js):%s]" <switch> 
+Number St_Inspection_CycleTime "Контроль якості: Час циклу, середній [%.2f хв]" <time> (gPersist)
+Number St_Inspection_Queue "Контроль якості: Черга перед станцією [%d]" <flow> (gPersist, gChart_Queue)
+Number St_Inspection_Throughput "Контроль якості: Виготовлено [%.1f шт/год]" <line> (gPersist)
+Number St_Inspection_Utilization "Контроль якості: Використання потужності [%.1f %%]" <chart> (gPersist, gChart_Util)
+Number St_Inspection_Starved "Контроль якості: Очікує деталі (starved) [%.1f %%]" <chart> (gPersist)
+Number St_Inspection_Blocked "Контроль якості: Заблокована (blocked) [%.1f %%]" <chart> (gPersist)
+Number St_Inspection_Score "Контроль якості: Оцінка вузького місця [%.2f]" <flow> (gPersist, gChart_Score)
+Number St_Inspection_A "Контроль якості: Availability [%.1f %%]" <chart> (gPersist)
+Number St_Inspection_P "Контроль якості: Performance [%.1f %%]" <chart> (gPersist)
+Number St_Inspection_Q "Контроль якості: Quality [%.1f %%]" <chart> (gPersist)
+Number St_Inspection_OEE "Контроль якості: OEE станції [%.1f %%]" <chart> (gPersist, gChart_OEE_Stations)
+
+// ---- Станція: Пакування (паспортний цикл 0.8 хв)
+String St_Packaging_Status "Пакування: Статус [JS(status_label.js):%s]" <switch> 
+Number St_Packaging_CycleTime "Пакування: Час циклу, середній [%.2f хв]" <time> (gPersist)
+Number St_Packaging_Queue "Пакування: Черга перед станцією [%d]" <flow> (gPersist, gChart_Queue)
+Number St_Packaging_Throughput "Пакування: Виготовлено [%.1f шт/год]" <line> (gPersist)
+Number St_Packaging_Utilization "Пакування: Використання потужності [%.1f %%]" <chart> (gPersist, gChart_Util)
+Number St_Packaging_Starved "Пакування: Очікує деталі (starved) [%.1f %%]" <chart> (gPersist)
+Number St_Packaging_Blocked "Пакування: Заблокована (blocked) [%.1f %%]" <chart> (gPersist)
+Number St_Packaging_Score "Пакування: Оцінка вузького місця [%.2f]" <flow> (gPersist, gChart_Score)
+Number St_Packaging_A "Пакування: Availability [%.1f %%]" <chart> (gPersist)
+Number St_Packaging_P "Пакування: Performance [%.1f %%]" <chart> (gPersist)
+Number St_Packaging_Q "Пакування: Quality [%.1f %%]" <chart> (gPersist)
+Number St_Packaging_OEE "Пакування: OEE станції [%.1f %%]" <chart> (gPersist, gChart_OEE_Stations)
+
